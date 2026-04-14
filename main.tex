@@ -1,0 +1,89 @@
+\documentclass[a4paper, twocolumn]{article}
+\usepackage[a4paper, margin=0.5in]{geometry}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{subcaption}
+
+\title{MA1 - Mpg and Model Year in cars.csv}
+\author{Louise Kristensen, Victoria Vevest and Malte Jensen}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study investigates the relationship between fuel efficiency and model year, and explores predictive modeling using technical car features. The study outlines a clear correlation between fuel efficiency and a cars model year, as well as showing that a binary classification of fuel efficiency can be accurately predicted from the cars technical specifications.
+\vspace{5pt}
+\noindent\textbf{Keywords:} Regression, Gradient boosting classifier, Gradient Descent, Deep Neural Network
+\end{abstract}
+
+
+
+
+\section{Introduction}
+When purchasing a car, an important consideration is its fuel efficiency, as this affects both economic costs and environmental impact. Advances in vehicle design and engineering have significantly impacted the distance a car can travel per unit of fuel. This raises the question of whether there is a relationship between a car’s model year and its fuel efficiency, measured in miles per gallon (mpg).
+
+This study examines whether fuel efficiency and car model year are correlated. It also assesses whether technical parameters, such as weight, horsepower, and cylinder count, can predict fuel efficiency. To answer these questions, the study uses correlation analysis and predictive modeling.
+
+The rest of this report is organized as follows. Section 2 describes the methods for data analysis and model development. Section 3 discusses the dataset analysis, Section 4 presents the main findings, and Section 5 concludes the report.
+
+\subsection{Research question}
+\textbf{Q1:} Is there a correlation between fuel efficiency and model year?\\\\
+\textbf{Q2:} Is it possible to predict whether the fuel efficiency of a car is "high" or "low" based on a threshold of 25 mpg, if we look at parameters such as weight, horsepower and number of cylinders?
+
+\section{Methods}
+\textbf{Q1:} For our first research question we look at Linear Approximation using Gradient Descent.\\\\
+\textbf{Q2:} For our second research question we trained a binary classifier \cite[p.~84]{texbook}, using a gradient boosting classifier and a neural network.\\
+For the gradient boosting classifier we included hyper-parameters \texttt{n\_estimators}, \texttt{learning\_rate}, \texttt{max\_depth} and \texttt{random\_state}.\\
+For neural network we included hyper-parameters epochs and \texttt{batch\_size}.\\\\
+The data was preprocessed by removing missing values. RMSE (root mean squared error) and $R^2$ was used as our performance metrics. \cite[pp.~45--48]{texbook}
+
+\section{Analysis}
+\textbf{Q1:} We used a Gradient Descent algorithm to find a linear corelation between model year and mpg, as described in the methods section. We used RMSE and $R^2$ as our metrics to see how good our model was at predicting the mpg.\\\\
+\textbf{Q2:} As described in the section above we used a gradient boosting classifier and a neural network to to classify cars as having “high” or “low” mpg. The model uses features weight, horsepower, and number of cylinders as the parameters for predicting mpg value. The dataset was split into training, test and validation set, to evaluate our training models. 
+
+\section{Findings}
+\textbf{Q1:}
+From our analysis of our first problem we don't get a very strong correlation according to our performance metrics. However, from just looking at the graph we do see a trend towards higher fuel efficiency as we move forwards in time. So even though the model is not able to show a correlation the trend of the graph does match up well with our hypothesis that there is a correlation between model year and mpg.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{gradient_descent_result.png}
+    \caption{Result from gradient descent}
+    \label{fig:gradient-descent}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{normal_equation_result.png}
+    \caption{Result from normal equation}
+    \label{fig:normal-equation}
+\end{figure}
+\textbf{Q2:}
+Our 2 models both performed very well with our neural network having an RMSE of $3.6e-4$ and our gradient boosting classifier having a RMSE of $1.73e-5$. Even though the performance metrics are an order of magnitude apart, both are very accurate especially given the size of our dataset. \\
+In terms of training time however, the gradient boosting classifier far outperforms our neural network.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{neural_network_rmse.png}
+    \caption{the rmse of our neural network through training}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{neural_network_loss_mse.png}
+    \caption{the loss mse of our neural network through training}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Conclusion}
+\textbf{Q1:}
+Though the spread of our data i quite high, we do see a clear correlation between model year and fuel efficiency. this matches up with our hypothesis that fuel efficiency tends to improve with time.\\\\
+\textbf{Q2:}
+Our 2 models could quite accurately determine whether or not a given car would be fuel efficient according to our criteria. This makes a lot of sense since fuel efficiency is highly dependent on a cars technical specifications such as weight and horsepower.
+
+\begin{thebibliography}{9}
+\bibitem{texbook}
+Géron, Aurélien (2019) \emph{Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow}, O'Reilly Media.
+\end{thebibliography}
+
+
+\end{document}
